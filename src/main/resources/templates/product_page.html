@@ -1,0 +1,82 @@
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Management</title>
+    <style>
+                body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #ffffff; }        h1, h2 { color: #333; text-align: center; }        button { display: inline-block; margin: 10px;        padding: 10px 20px; font-size: 16px;         color: white; background-color: #007BFF; border: none; border-radius: 5px; cursor: pointer; transition: background-color 0.3s; }         button:hover {         background-color: #0056b3; }         .form-container { display: none; flex-direction: column; align-items: center; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); max-width: 400px; }         label { font-size: 14px; margin: 10px 0 5px; width: 100%; color: #555; }         input { width: 100%; padding: 10px; font-size: 14px; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 15px; }         input:focus { border-color: #007BFF; outline: none; box-shadow: 0 0 5px rgba(0, 123, 255, 0.5); }         #content {         flex:1         padding-bottom:20px;         margin: 20px auto;         background: white;         padding: 20px;         border-radius: 8px;         max-width: 600px;         text-align: center; }         hr { margin: 20px 0; border: none; height: 1px; background: #ffffff; }
+    </style>
+</head>
+<body>
+<nav style="background-color: black; padding: 10px;">
+    <ul style="display: flex; list-style: none; justify-content: center; margin: 0; padding: 0;">
+        <li style="margin: 0 10px;">
+            <button class="a1" onclick="showForm('createForm')">Create Product</button>
+            </a></li>
+        <li style="margin: 0 10px;">
+            <button class="b1" onclick="showForm('updateForm')">Update Product</button>
+            </a></li>
+        <li style="margin: 0 10px;">
+            <button class="b2" onclick="showForm('productList')">Get All Products</button>
+            </a></li>
+        <li style="margin: 0 10px;">
+            <button class="b3" onclick="showForm('deleteForm')">Delete Product</button>
+            </a></li>
+        <li style="margin: 0 10px;"><a href="/logout">LOGOUT</a></li>
+    </ul>
+</nav>
+<div id="createForm" class="form-container"><h2>Create Product</h2>
+    <form method="post" th:action="@{/products/save}" th:object="${product}"><label for="pName">Product Name</label>
+        <input type="text" id="pName" name="name" required> <label for="productPrice">Product Price:</label> <input
+                type="number" id="productPrice" name="price" min="0" required>
+        <button type="submit">Submit</button>
+    </form>
+</div>
+<div id="updateForm" class="form-container"><h2>Update Product</h2>
+    <form method="post" th:action="@{/products/update}"><label for="id">Product ID</label> <input type="number" id="id"
+                                                                                                  name="id" min="0"
+                                                                                                  required> <label
+            for="updateName">Product Name:</label> <input type="text" id="updateName" name="name" required> <label
+            for="updatePrice">Product Price:</label> <input type="number" id="updatePrice" name="price" min="0"
+                                                            required>
+        <button type="submit">Submit</button>
+    </form>
+</div>
+<div id="productList" class="form-container"><h2>All Products</h2>
+    <table border="1">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="product : ${products}">
+            <td th:text="${product.id}"></td>
+            <td th:text="${product.name}"></td>
+            <td th:text="${product.price}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<div id="deleteForm" class="form-container"><h2>Delete Product</h2>
+    <form method="post" th:action="@{/products/delete}"><label for="deletedid">ID</label> <input type="number"
+                                                                                                 id="deletedid"
+                                                                                                 name="deletedid"
+                                                                                                 min="1" required>
+        <button type="submit">Delete Product</button>
+    </form>
+</div>
+<hr>
+<div id="content">
+    <footer style="text-align: center; position:fixed; bottom:0; left:0; width:100%; padding:10px 0; "><p> &copy; 2025
+        Product Management Inc. | All Rights Reserved</p>
+        <p><a href="https://www.example.com/terms" target="_blank" style="text-decoration: none; color: #007BFF;">Terms
+            of Service</a> | <a href="https://www.example.com/privacy" target="_blank"
+                                style="text-decoration: none; color: #007BFF;">Privacy Policy</a></p></footer>
+</div>
+<script>
+            function showForm(formId){        document.getElementById('createForm').style.display = "none";        document.getElementById('updateForm').style.display = "none";        document.getElementById('productList').style.display = "none";        document.getElementById('deleteForm').style.display = "none";        document.getElementById(formId).style.display = "block";        }
+</script>
+</body>
+</html>
